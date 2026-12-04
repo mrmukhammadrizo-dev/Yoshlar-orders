@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yoshlar Kafesi</title>
+<style>
+:root{--bg:#fff;--ink:#14181f;--mute:#7d838e;--hdr:#1f6b4a;--blue:#1f6b4a;--card:#f2f2f3;--line:#e6e6e8;--sheet:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--ink:#f2f3f5;--mute:#9a9fa9;--card:#23262c;--line:#2d3138;--sheet:#1c1f24}}
+:root[data-theme="dark"]{--bg:#15171b;--ink:#f2f3f5;--mute:#9a9fa9;--card:#23262c;--line:#2d3138;--sheet:#1c1f24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+button{font-family:inherit;cursor:pointer}
+header{background:var(--hdr);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;background:#2d8cf0;border:3px solid #fff;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
+.mode{background:rgba(255,255,255,.22);border-radius:20px;padding:4px 10px;display:flex;align-items:center}
+.mode select{background:transparent;border:0;color:#fff;font-size:16px;outline:0;padding:6px 4px;font-family:inherit}
+.mode select option{color:#000}
+.hb{background:none;border:0;color:#fff;font-size:26px;padding:4px 8px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none;padding:0 6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:16px 14px 13px;font-size:17px;color:var(--mute);border:0;background:none;border-bottom:4px solid transparent;transition:color .2s,border-color .2s}
+.tab.on{color:var(--ink);font-weight:700;border-bottom-color:var(--blue)}
+h1{font-size:28px;margin:18px 14px 10px}
+h2{font-size:30px;margin:22px 14px 14px;font-weight:800;scroll-margin-top:70px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:0 14px}
+.item{min-width:0;cursor:pointer}
+.pic{position:relative;aspect-ratio:1;border-radius:22px;background:var(--card);overflow:hidden;display:grid;place-items:center;font-size:60px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.add{position:absolute;right:8px;bottom:8px;min-width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#111;font-size:28px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px}
+.add.has{background:var(--blue);color:#fff;font-size:18px;font-weight:700}
+.add .b{font-size:24px;padding:0 2px}
+.price{font-size:26px;font-weight:800;margin:8px 0 2px}
+.name{font-size:17px;color:var(--mute);line-height:1.25}
+.fab{position:fixed;left:14px;bottom:calc(148px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;background:var(--blue);color:#fff;border:0;font-size:26px;z-index:6;display:none}
+.bar{position:fixed;left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));height:56px;border-radius:18px;background:var(--blue);color:#fff;border:0;font-size:17px;font-weight:700;display:none;align-items:center;justify-content:space-between;padding:0 20px;z-index:7;text-decoration:none}
+.bar.show{display:flex}
+nav.bn{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn a{flex:1;text-align:center;text-decoration:none;color:var(--mute);font-size:12px;padding:4px 0;position:relative}
+.bn a i{display:block;font-style:normal;font-size:22px}
+.bn a.on{color:var(--blue);font-weight:700}
+.bn em{position:absolute;top:0;left:55%;background:#e5484d;color:#fff;font-style:normal;font-size:11px;border-radius:9px;min-width:18px;height:18px;line-height:18px;padding:0 4px}
+.page{padding:0 14px}
+.back{background:none;border:0;color:var(--blue);font-size:17px;padding:14px 0}
+.big{aspect-ratio:1;border-radius:24px;background:var(--card);overflow:hidden;position:relative;display:grid;place-items:center;font-size:110px}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:16px}.row .t small{color:var(--mute);font-size:14px}
+.q{display:flex;align-items:center;gap:12px}
+.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.q b{min-width:18px;text-align:center}
+input,textarea{width:100%;margin-top:10px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-family:inherit}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:16px 0 4px}
+.go{width:100%;height:54px;margin-top:12px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:18px;font-weight:700}
+.seg{display:flex;gap:8px;margin-top:6px}.seg button{flex:1;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.empty{color:var(--mute);padding:50px 0;text-align:center;font-size:17px}
+.err{color:#e5484d;font-size:14px;margin-top:8px;min-height:18px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-top:12px}
+.card a{color:var(--blue);text-decoration:none}
+.ord{background:var(--card);border-radius:18px;padding:14px;margin-top:12px}
+.ord small{color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div class="av" id="av">M</div>
+  <label class="mode"><select id="mode"><option value="delivery">Yetkazib berish</option><option value="pickup">Olib ketish</option></select></label>
+  <button class="hb" id="infoBtn" aria-label="Maʼlumot">☰</button>
+</header>
+<div id="view"></div>
+<button class="fab" id="up" aria-label="Tepaga">↑</button>
+<a class="bar" id="bar" href="#cart"><span id="bn">0 ta</span><span>Savat</span><span id="bt">0</span></a>
+<nav class="bn">
+  <a href="#menu" data-n="menu"><i>🍽</i>Menyu</a>
+  <a href="#cart" data-n="cart"><i>🛒</i>Savat<em id="bb" hidden>0</em></a>
+  <a href="#orders" data-n="orders"><i>🧾</i>Buyurtmalar</a>
+  <a href="#info" data-n="info"><i>ℹ️</i>Maʼlumot</a>
+</nav>
+
+<script>
+const CATS = [
+  { id: "milliy", name: "Milliy taomlar" },
+  { id: "salatlar", name: "Salatlar" },
+  { id: "shorvalar", name: "Shoʻrvalar" },
+  { id: "shashlik", name: "Shashliklar" },
+  { id: "ichimliklar", name: "Ichimliklar" }
+];
+
+const MENU = [
+  { id: 1, cat: "milliy", name: "Samarqand oshi", price: 35000, emoji: "🍛", desc: "Toʻyimli anʼanaviy Samarqand oshi, mol goʻshti, sariq sabzi va noʻxat bilan." },
+  { id: 2, cat: "milliy", name: "Manti (1 dona)", price: 7000, emoji: "🥟", desc: "Yumshoq xamir ichida maydalangan goʻsht va piyozli suvli manti." },
+  { id: 3, cat: "milliy", name: "Qozon kabob", price: 48000, emoji: "🍖", desc: "Qozonda qovurilgan yumshoq goʻsht va qizartirilgan kartoshka." },
+  { id: 4, cat: "salatlar", name: "Achichuk salati", price: 12000, emoji: "🥗", desc: "Yangi pomidor, bodring, piyoz va koʻkatlardan tayyorlangan yengil salat." },
+  { id: 5, cat: "salatlar", name: "Sezar salati", price: 26000, emoji: "🥬", desc: "Tovuq filesi, aysberg salati, qarsildoq suxarik va maxsus sous." },
+  { id: 6, cat: "shorvalar", name: "Mastava", price: 22000, emoji: "🍲", desc: "Guruch, sabzavotlar va mol goʻshtidan tayyorlangan quyuq shoʻrva." },
+  { id: 7, cat: "shorvalar", name: "Koʻza shoʻrva", price: 28000, emoji: "🥘", desc: "Sopol koʻzada dimlab pishirilgan xushboʻy goʻshtli shoʻrva." },
+  { id: 8, cat: "shashlik", name: "Qiymali shashlik", price: 16000, emoji: "🍢", desc: "Koʻmirda pishirilgan shirador qiymali kabob." },
+  { id: 9, cat: "shashlik", name: "Jaz shashlik (mol)", price: 20000, emoji: "🥩", desc: "Maxsus ziravorlarda marinadlangan mol goʻshtidan shashlik." },
+  { id: 10, cat: "ichimliklar", name: "Koʻk choy (choynak)", price: 6000, emoji: "🍵", desc: "Issiq va xushboʻy 95-koʻk choy." },
+  { id: 11, cat: "ichimliklar", name: "Kompot (1 litr)", price: 14000, emoji: "🧃", desc: "Tabiiy mevalardan tayyorlangan uy kompoti." }
+];
+
+let cart = JSON.parse(localStorage.getItem("yk_cart") || "{}");
+let orders = JSON.parse(localStorage.getItem("yk_orders") || "[]");
+let isScrollingByClick = false;
+
+const fmt = n => n.toLocaleString("uz-UZ") + " soʻm";
+const view = document.getElementById("view");
+
+function saveCart() {
+  localStorage.setItem("yk_cart", JSON.stringify(cart));
+  updateBar();
+}
+
+function updateBar() {
+  let count = 0, total = 0;
+  for (const id in cart) {
+    const item = MENU.find(x => x.id == id);
+    if (item && cart[id] > 0) {
+      count += cart[id];
+      total += item.price * cart[id];
+    }
+  }
+  const bar = document.getElementById("bar");
+  const bb = document.getElementById("bb");
+  if (count > 0 && (location.hash === "" || location.hash === "#menu")) {
+    bar.classList.add("show");
+    document.getElementById("bn").textContent = count + " ta";
+    document.getElementById("bt").textContent = fmt(total);
+  } else {
+    bar.classList.remove("show");
+  }
+  if (count > 0) {
+    bb.hidden = false;
+    bb.textContent = count;
+  } else {
+    bb.hidden = true;
+  }
+}
+
+function changeQty(id, delta, e) {
+  if (e) e.stopPropagation();
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  saveCart();
+  if (location.hash === "#cart") renderCart();
+  else if (location.hash.startsWith("#item-")) renderDetail(id);
+  else updateItemButtons(id);
+}
+
+function updateItemButtons(id) {
+  const btn = document.querySelector(`.add[data-id="${id}"]`);
+  if (!btn) return;
+  const q = cart[id] || 0;
+  if (q > 0) {
+    btn.className = "add has";
+    btn.innerHTML = `<span class="b" onclick="changeQty(${id},-1,event)">−</span><span>${q}</span><span class="b" onclick="changeQty(${id},1,event)">+</span>`;
+  } else {
+    btn.className = "add";
+    btn.innerHTML = "+";
+  }
+}
+
+function scrollToCat(catId) {
+  const target = document.getElementById("sec-" + catId);
+  if (!target) return;
+
+  isScrollingByClick = true;
+  setActiveTab(catId);
+
+  const tabsHeight = document.querySelector(".tabs")?.offsetHeight || 56;
+  const y = target.getBoundingClientRect().top + window.scrollY - tabsHeight - 8;
+  window.scrollTo({ top: y, behavior: "smooth" });
+
+  setTimeout(() => {
+    isScrollingByClick = false;
+  }, 700);
+}
+
+function setActiveTab(catId) {
+  document.querySelectorAll(".tab").forEach(btn => {
+    const active = btn.dataset.cat === catId;
+    btn.classList.toggle("on", active);
+    if (active) {
+      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  });
+}
+
+function renderMenu() {
+  let html = `<div class="tabs" id="catTabs">`;
+  CATS.forEach((c, idx) => {
+    html += `<button type="button" class="tab ${idx === 0 ? "on" : ""}" data-cat="${c.id}" onclick="scrollToCat('${c.id}')">${c.name}</button>`;
+  });
+  html += `</div>`;
+
+  CATS.forEach(c => {
+    const items = MENU.filter(m => m.cat === c.id);
+    if (!items.length) return;
+    html += `<h2 id="sec-${c.id}" data-cat="${c.id}">${c.name}</h2><div class="grid">`;
+    items.forEach(m => {
+      const q = cart[m.id] || 0;
+      html += `
+        <div class="item" onclick="location.hash='#item-${m.id}'">
+          <div class="pic">
+            <span>${m.emoji}</span>
+            <button type="button" class="add ${q > 0 ? "has" : ""}" data-id="${m.id}" onclick="if(!(cart[${m.id}]>0)) changeQty(${m.id},1,event)">
+              ${q > 0 ? `<span class="b" onclick="changeQty(${m.id},-1,event)">−</span><span>${q}</span><span class="b" onclick="changeQty(${m.id},1,event)">+</span>` : "+"}
+            </button>
+          </div>
+          <div class="price">${fmt(m.price)}</div>
+          <div class="name">${m.name}</div>
+        </div>`;
+    });
+    html += `</div>`;
+  });
+
+  view.innerHTML = html;
+  updateBar();
+}
+
+function renderDetail(id) {
+  const m = MENU.find(x => x.id == id);
+  if (!m) { location.hash = "#menu"; return; }
+  const q = cart[m.id] || 0;
+  view.innerHTML = `
+    <div class="page">
+      <button class="back" onclick="location.hash='#menu'">← Menyuga qaytish</button>
+      <div class="big">${m.emoji}</div>
+      <h1>${m.name}</h1>
+      <p style="color:var(--mute);line-height:1.5">${m.desc}</p>
+      <div class="tot"><span>Narxi:</span><span>${fmt(m.price)}</span></div>
+      ${q > 0
+        ? `<div class="q" style="margin-top:16px;justify-content:center">
+             <button onclick="changeQty(${m.id},-1)">−</button>
+             <b style="font-size:20px;min-width:30px">${q}</b>
+             <button onclick="changeQty(${m.id},1)">+</button>
+           </div>`
+        : `<button class="go" onclick="changeQty(${m.id},1)">Savatga qoʻshish</button>`
+      }
+    </div>`;
+  updateBar();
+}
+
+function renderCart() {
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+  if (!ids.length) {
+    view.innerHTML = `<div class="page"><h1>Savat</h1><div class="empty">Savatingiz hozircha boʻsh 🛒</div><button class="go" onclick="location.hash='#menu'">Menyuni koʻrish</button></div>`;
+    updateBar();
+    return;
+  }
+  let total = 0;
+  let rows = "";
+  ids.forEach(id => {
+    const m = MENU.find(x => x.id == id);
+    if (!m) return;
+    const sum = m.price * cart[id];
+    total += sum;
+    rows += `
+      <div class="row">
+        <div style="font-size:32px">${m.emoji}</div>
+        <div class="t"><b>${m.name}</b><small>${fmt(m.price)} × ${cart[id]}</small></div>
+        <div class="q">
+          <button onclick="changeQty(${m.id},-1)">−</button>
+          <b>${cart[id]}</b>
+          <button onclick="changeQty(${m.id},1)">+</button>
+        </div>
+      </div>`;
+  });
+
+  const isDelivery = document.getElementById("mode").value === "delivery";
+  const delFee = isDelivery ? 10000 : 0;
+
+  view.innerHTML = `
+    <div class="page">
+      <h1>Savat</h1>
+      ${rows}
+      <input id="cName" placeholder="Ismingiz" required>
+      <input id="cPhone" type="tel" placeholder="Telefon raqamingiz (+998...)" required>
+      ${isDelivery ? `<input id="cAddr" placeholder="Yetkazib berish manzili">` : ""}
+      <textarea id="cNote" rows="2" placeholder="Izoh (ixtiyoriy)"></textarea>
+      <div class="tot"><span>Taomlar:</span><span>${fmt(total)}</span></div>
+      ${isDelivery ? `<div class="tot" style="font-size:16px;font-weight:500"><span>Yetkazib berish:</span><span>${fmt(delFee)}</span></div>` : ""}
+      <div class="tot"><span>Jami:</span><span>${fmt(total + delFee)}</span></div>
+      <div class="err" id="cErr"></div>
+      <button class="go" onclick="submitOrder(${total + delFee})">Buyurtma berish</button>
+    </div>`;
+  updateBar();
+}
+
+function submitOrder(grandTotal) {
+  const name = document.getElementById("cName").value.trim();
+  const phone = document.getElementById("cPhone").value.trim();
+  const addr = document.getElementById("cAddr")?.value.trim() || "Olib ketish";
+  if (!name || !phone) {
+    document.getElementById("cErr").textContent = "Iltimos, ism va telefon raqamingizni kiriting.";
+    return;
+  }
+  const items = Object.keys(cart).map(id => {
+    const m = MENU.find(x => x.id == id);
+    return `${m.name} (${cart[id]} ta)`;
+  });
+  orders.unshift({
+    id: Math.floor(1000 + Math.random() * 9000),
+    date: new Date().toLocaleString("uz-UZ"),
+    items,
+    total: grandTotal,
+    addr
+  });
+  localStorage.setItem("yk_orders", JSON.stringify(orders));
+  cart = {};
+  saveCart();
+  location.hash = "#orders";
+}
+
+function renderOrders() {
+  if (!orders.length) {
+    view.innerHTML = `<div class="page"><h1>Buyurtmalar</h1><div class="empty">Hali buyurtmalar yoʻq 🧾</div></div>`;
+    return;
+  }
+  let html = `<div class="page"><h1>Buyurtmalar</h1>`;
+  orders.forEach(o => {
+    html += `
+      <div class="ord">
+        <div style="display:flex;justify-content:space-between"><b>Buyurtma #${o.id}</b><b>${fmt(o.total)}</b></div>
+        <small>${o.date} • ${o.addr}</small>
+        <p style="margin:8px 0 0">${o.items.join(", ")}</p>
+      </div>`;
+  });
+  html += `</div>`;
+  view.innerHTML = html;
+}
+
+function renderInfo() {
+  view.innerHTML = `
+    <div class="page">
+      <h1>Yoshlar Kafesi</h1>
+      <div class="card"><b>Ish vaqti:</b><br>Har kuni 09:00 dan 23:00 gacha</div>
+      <div class="card"><b>Manzil:</b><br>Samarqand shahri, Yoshlar markazi yonida</div>
+      <div class="card"><b>Aloqa:</b><br><a href="tel:+998901234567">+998 90 123-45-67</a></div>
+    </div>`;
+}
+
+function route() {
+  const h = location.hash || "#menu";
+  document.querySelectorAll("nav.bn a").forEach(a => a.classList.remove("on"));
+  const navKey = h.startsWith("#item-") ? "menu" : h.replace("#", "");
+  document.querySelector(`nav.bn a[data-n="${navKey}"]`)?.classList.add("on");
+
+  if (h === "#cart") renderCart();
+  else if (h === "#orders") renderOrders();
+  else if (h === "#info") renderInfo();
+  else if (h.startsWith("#item-")) renderDetail(Number(h.replace("#item-", "")));
+  else renderMenu();
+}
+
+window.addEventListener("scroll", () => {
+  const up = document.getElementById("up");
+  up.style.display = window.scrollY > 300 ? "block" : "none";
+
+  if (isScrollingByClick || (location.hash && location.hash !== "#menu")) return;
+  const sections = document.querySelectorAll("h2[data-cat]");
+  let current = sections[0]?.dataset.cat;
+  sections.forEach(sec => {
+    if (sec.getBoundingClientRect().top <= 110) {
+      current = sec.dataset.cat;
+    }
+  });
+  if (current) setActiveTab(current);
+});
+
+document.getElementById("up").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+document.getElementById("infoBtn").onclick = () => location.hash = "#info";
+document.getElementById("mode").onchange = () => { if (location.hash === "#cart") renderCart(); };
+window.addEventListener("hashchange", route);
+
+route();
+</script>
+</body>
+  </html>
+  
