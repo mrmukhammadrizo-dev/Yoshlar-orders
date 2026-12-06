@@ -11,7 +11,7 @@ if (!TOKEN) { console.error("BOT_TOKEN is missing"); process.exit(1); }
 const MENU = {
   1:["Toʻy oshi",45000],2:["Qozon kabob",65000],3:["Lagʻmon",35000],4:["Manti",30000],5:["Norin",38000],6:["Shoʻrva",35000],
   7:["Qoʻy goʻshti shashlik",25000],8:["Jigar shashlik",20000],9:["Tovuq shashlik",18000],10:["Lyulya kabob",22000],
-  11:["Tandir somsa",9000],12:["Patir non",7000],13:["Oddiy non",5000],
+  11:["Tandir somsa",13000],12:["Patir non",7000],13:["Oddiy non",5000],
   14:["Achchiq-chuchuk",15000],15:["Shakarob",15000],16:["Suzma salat",18000],
   17:["Koʻk choy",5000],18:["Qora choy",6000],19:["Uy kompoti",12000],20:["Ayron",8000],
   21:["Mastava",30000],22:["Lagʻmon suyuq",33000],23:["Uygʻur lagʻmon",35000],24:["Lagʻmon qovurma",33000],
